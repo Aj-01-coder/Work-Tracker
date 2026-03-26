@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE = '/api/work-entries';
+const BASE = `${import.meta.env.VITE_API_URL || ''}/api/work-entries`;
 
 // Fetch all entries from MongoDB
 export const getEntries = () => axios.get(BASE);
