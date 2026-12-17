@@ -4,6 +4,9 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 require('dotenv').config();
 
+const dns = require('node:dns');
+dns.setServers(['8.8.8.8', '1.1.1.1']);
+
 const isProduction = process.env.NODE_ENV === 'production';
 if (!process.env.SESSION_SECRET && !isProduction) {
   process.env.SESSION_SECRET = crypto.randomBytes(48).toString('hex');
